@@ -86,6 +86,25 @@ Run all commands from the repository root.
 
 All levels are given in dB relative to 1 m/s^2 after calibration.
 
+### Compare the saved conditions across sessions
+
+The condition number follows the shuffled order. To see the underlying settings,
+run this optional example on a separate analysis machine (Python 3.10+).
+It needs only the one-row parameter CSV, without trial answers or calibration files.
+
+```sh
+python -m pip install sstim==0.5.1
+python examples/condition.py output/experiment_1/experiment_parameters_0.csv condition.ttl --base https://example.org/study/condition-0/
+```
+
+Choose a distinct URL ending in `/` for each record. The example prints the
+maskee and any enabled masker, then saves a validated [SSTIM](https://w3id.org/sstim)
+description of the target interval. A stored 100 Hz masker frequency with
+`play_masker=False` contributes no vibration. A 200 Hz enabled masker has
+nominal filter edges of 180 and 220 Hz. Duration and filter width default to
+the values in `parameters.py`. Use `--seconds` and `--width` if you changed them.
+Keep the original CSVs for the adaptive levels and trial history.
+
 ## Thesis
 
 The thesis describes the study design and results in detail: [`docs/thesis.pdf`](docs/thesis.pdf)
